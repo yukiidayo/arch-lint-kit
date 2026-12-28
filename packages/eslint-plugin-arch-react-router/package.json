@@ -2,6 +2,26 @@
   "name": "@yukiidayo/eslint-plugin-arch-react-router",
   "version": "0.1.0",
   "description": "React Router feature architecture rules",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yukiidayo/arch-lint-kit.git",
+    "directory": "packages/eslint-plugin-arch-react-router"
+  },
+  "bugs": {
+    "url": "https://github.com/yukiidayo/arch-lint-kit/issues"
+  },
+  "homepage": "https://github.com/yukiidayo/arch-lint-kit/tree/main/packages/eslint-plugin-arch-react-router#readme",
+  "keywords": [
+    "eslint",
+    "eslintplugin",
+    "architecture",
+    "react-router",
+    "layers"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "main": "src/index.js",
   "exports": {
