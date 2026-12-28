@@ -1,9 +1,3 @@
-import apiNoDomainDependsInfra from './rules/api-no-domain-depends-infra.js';
-import apiNoApplicationDependsInfraImpl from './rules/api-no-application-depends-infra-impl.js';
-import apiNoDtoInRepository from './rules/api-no-dto-in-repository.js';
-import apiControllerOnlyValid from './rules/api-controller-only-valid.js';
-import apiNoStringErrorMatch from './rules/api-no-string-error-match.js';
-import apiNoDirectDbInPresentation from './rules/api-no-direct-db-in-presentation.js';
 import webNoPagesDirectHttp from './rules/web-no-pages-direct-http.js';
 import webNoHooksDirectHttp from './rules/web-no-hooks-direct-http.js';
 import webNoModelReactImport from './rules/web-no-model-react-import.js';
@@ -29,12 +23,6 @@ import commonRequireImportType from './rules/common-require-import-type.js';
 import commonNoAsAny from './rules/common-no-as-any.js';
 
 export const rules = {
-  'api-no-domain-depends-infra': apiNoDomainDependsInfra,
-  'api-no-application-depends-infra-impl': apiNoApplicationDependsInfraImpl,
-  'api-no-dto-in-repository': apiNoDtoInRepository,
-  'api-controller-only-valid': apiControllerOnlyValid,
-  'api-no-string-error-match': apiNoStringErrorMatch,
-  'api-no-direct-db-in-presentation': apiNoDirectDbInPresentation,
   'web-no-pages-direct-http': webNoPagesDirectHttp,
   'web-no-hooks-direct-http': webNoHooksDirectHttp,
   'web-no-model-react-import': webNoModelReactImport,

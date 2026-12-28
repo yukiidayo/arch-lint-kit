@@ -4,4 +4,4 @@ description: Hono APIの層ルール。presentation/application/domain/infra/DI�
 ---
 
 - 配置は `docs/ARCHITECTURE-API.md` を見よ
-- 境界はlintが正本。`packages/eslint-plugin-arch/docs/rules/api-*.md`を見よ。ここに転記しない
+- 境界はlintが正本。`packages/eslint-plugin-arch-hono/docs/rules/api-*.md`を見よ。ここに転記しない

@@ -21,10 +21,8 @@ function walk(dir, out = []) {
 }
 
 // templates/ を持たないリポジトリ (プラグインをアプリへ複製した場合) ではこのスイートを飛ばす
-const hasTemplates = existsSync(join(repoRoot, 'templates'));
-const files = hasTemplates
-  ? [...walk(join(repoRoot, 'templates', 'api')), ...walk(join(repoRoot, 'templates', 'web'))]
-  : [];
+const hasTemplates = existsSync(join(repoRoot, 'templates', 'web'));
+const files = hasTemplates ? walk(join(repoRoot, 'templates', 'web')) : [];
 
 const eslint = new ESLint({
   cwd: repoRoot,
@@ -47,9 +45,9 @@ const byFile = new Map(results.map(result => [result.filePath, result]));
 
 const templateSuite = hasTemplates ? describe : describe.skip;
 
-templateSuite('templates は自分のルールを満たす', () => {
+templateSuite('web template は自分のルールを満たす', () => {
   it('対象ファイルを検出できている', () => {
-    assert.ok(files.length > 20, `templates の対象ファイルが少なすぎる: ${files.length}`);
+    assert.ok(files.length > 10, `templates の対象ファイルが少なすぎる: ${files.length}`);
     assert.equal(results.length, files.length, 'lint されなかったファイルがある');
   });
 

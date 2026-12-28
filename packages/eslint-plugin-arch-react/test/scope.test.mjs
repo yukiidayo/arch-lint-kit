@@ -12,23 +12,13 @@ const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..')
 const inScope = (ruleName, filename) =>
   Object.keys(rules[ruleName].create({ filename, report: () => {} })).length > 0;
 
-// templates/ を持つキットと apps/ を持つアプリの両方で同じテストを通す
 const firstExisting = candidates => candidates.map(path => join(repoRoot, path)).find(existsSync);
-const apiFixture = firstExisting([
-  'templates/api/src/application/services/TodoService.ts',
-  'apps/api/src/application/services/auth-service.ts',
-]);
 const webFixture = firstExisting([
   'templates/web/app/features/todos/hooks/useTodoList.ts',
   'apps/user/app/features/auth/hooks/useAuth.ts',
 ]);
 
 const API_SERVICE = '/repo/src/application/services/TodoService.ts';
-const API_DOMAIN = '/repo/src/domain/entities/Todo.ts';
-const API_CONTROLLER = '/repo/src/presentation/controllers/TodoController.ts';
-const API_REPOSITORY = '/repo/src/infrastructure/repositories/InMemoryTodoRepository.ts';
-const API_ROUTE = '/repo/src/presentation/routes/todos.ts';
-const API_TEST = '/repo/test/todo.test.ts';
 const WEB_PAGE = '/repo/app/features/todos/pages/TodoListPage.tsx';
 const WEB_HOOK = '/repo/app/features/todos/hooks/useTodoList.ts';
 const WEB_MODEL = '/repo/app/features/todos/model/todo.ts';
@@ -45,12 +35,6 @@ const WEB_APP_CONFIG = '/repo/app/config/env.ts';
 
 // in: 検査対象になるパス / out: 対象外になるパス (visitorを常に返すルールは out を省略)
 const SCOPE = {
-  'api-no-domain-depends-infra': { in: [API_DOMAIN], out: [API_SERVICE] },
-  'api-no-application-depends-infra-impl': { in: [API_SERVICE], out: [API_DOMAIN] },
-  'api-no-dto-in-repository': { in: [API_REPOSITORY], out: [API_SERVICE] },
-  'api-controller-only-valid': { in: [API_CONTROLLER], out: [API_ROUTE] },
-  'api-no-string-error-match': { in: [API_SERVICE], out: [API_TEST] },
-  'api-no-direct-db-in-presentation': { in: [API_CONTROLLER], out: [API_SERVICE] },
   'web-no-pages-direct-http': { in: [WEB_PAGE, WEB_COMPONENT], out: [WEB_HOOK] },
   'web-no-hooks-direct-http': { in: [WEB_HOOK], out: [WEB_PAGE] },
   'web-no-model-react-import': { in: [WEB_MODEL], out: [WEB_PAGE] },
@@ -92,7 +76,7 @@ const SCOPE = {
   'web-no-config-bloat': { in: [WEB_APP_CONFIG] },
   'common-no-deep-relative': {
     in: [WEB_PAGE],
-    out: ['/repo/src/application/services/TodoService.ts'],
+    out: [API_SERVICE],
   },
   'common-require-import-type': { in: [API_SERVICE, WEB_PAGE] },
   'common-no-as-any': { in: [API_SERVICE, WEB_PAGE] },
@@ -114,32 +98,25 @@ describe('スコープ判定', () => {
     assert.deepEqual(Object.keys(rules).sort(), Object.keys(SCOPE).sort());
   });
 
-  // 親ディレクトリ名が app のリポジトリで、api のファイルが web ルールに誤爆していた回帰
-  it('親ディレクトリ名が app でも api のファイルを web ルールに誤爆させない', () => {
-    const apiFile = '/home/u/app/apps/api/src/presentation/controllers/TodoController.ts';
-    assert.equal(inScope('common-no-deep-relative', apiFile), false);
-    assert.equal(inScope('api-controller-only-valid', apiFile), true);
-    assert.equal(inScope('api-no-string-error-match', apiFile), true);
+  it('親ディレクトリ名が app でも web ルールを誤爆させない', () => {
+    assert.equal(
+      inScope('common-no-deep-relative', '/home/u/app/apps/api/src/domain/entities/Todo.ts'),
+      false,
+    );
+    assert.equal(
+      inScope('web-no-model-react-import', '/home/u/app/apps/api/src/domain/entities/Todo.ts'),
+      false,
+    );
   });
 
   // 実在するディレクトリでは最寄りの package.json をルートにする
   it('実パスではアプリの package.json を基準に判定する', () => {
-    assert.ok(apiFixture && webFixture, 'フィクスチャが見つからない');
+    assert.ok(webFixture, 'フィクスチャが見つからない');
     assert.equal(inScope('web-no-hooks-direct-http', webFixture), true);
-    assert.equal(inScope('api-no-application-depends-infra-impl', apiFixture), true);
-    assert.equal(inScope('common-no-deep-relative', apiFixture), false);
     assert.equal(inScope('common-no-deep-relative', webFixture), true);
   });
 
   it('package.json を持たない仮想パスでも src/ と app/ の手前をルートにする', () => {
-    assert.equal(
-      inScope('api-no-domain-depends-infra', '/virtual/src/domain/entities/Todo.ts'),
-      true,
-    );
-    assert.equal(
-      inScope('api-no-domain-depends-infra', '/virtual/app/features/a/model/b.ts'),
-      false,
-    );
     assert.equal(inScope('web-no-model-react-import', '/virtual/app/features/a/model/b.ts'), true);
     assert.equal(
       inScope('web-no-model-react-import', '/virtual/src/domain/entities/Todo.ts'),

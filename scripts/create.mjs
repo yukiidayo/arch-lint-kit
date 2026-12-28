@@ -44,10 +44,21 @@ const copyFilter = sourcePath => !SKIP_DIRS.has(basename(sourcePath));
 mkdirSync(dest, { recursive: true });
 cpSync(src, dest, { recursive: true, filter: copyFilter });
 
-// 1. eslint-plugin-arch をローカル同梱して相対パス依存を解決
-const pluginDest = join(dest, 'packages', 'eslint-plugin-arch');
+// 1. フレームワーク別の ESLint プラグインをローカル同梱して相対パス依存を解決
+const PLUGINS = {
+  api: {
+    dir: 'eslint-plugin-arch-hono',
+    name: '@yukiidayo/eslint-plugin-arch-hono',
+  },
+  web: {
+    dir: 'eslint-plugin-arch-react',
+    name: '@yukiidayo/eslint-plugin-arch-react',
+  },
+};
+const plugin = PLUGINS[kind];
+const pluginDest = join(dest, 'packages', plugin.dir);
 mkdirSync(dirname(pluginDest), { recursive: true });
-cpSync(join(root, 'packages', 'eslint-plugin-arch'), pluginDest, {
+cpSync(join(root, 'packages', plugin.dir), pluginDest, {
   recursive: true,
   filter: copyFilter,
 });
@@ -55,8 +66,8 @@ cpSync(join(root, 'packages', 'eslint-plugin-arch'), pluginDest, {
 const pkgPath = join(dest, 'package.json');
 const pkg = JSON.parse(readFileSync(pkgPath, 'utf8'));
 pkg.name = basename(dest);
-if (pkg.devDependencies?.['eslint-plugin-arch']) {
-  pkg.devDependencies['eslint-plugin-arch'] = 'file:./packages/eslint-plugin-arch';
+if (pkg.devDependencies?.[plugin.name]) {
+  pkg.devDependencies[plugin.name] = `file:./packages/${plugin.dir}`;
 }
 await writeJson(pkgPath, pkg);
 
