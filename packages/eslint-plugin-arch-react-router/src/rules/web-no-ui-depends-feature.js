@@ -1,6 +1,5 @@
-import { relPath } from './_helper.js';
-const SOLUTION =
-  'uiはdomainなしprimitivesのみにし、domainや表示データは props で受け取れ。詳細: docs/rules/web-no-ui-depends-feature.md';
+import { docsUrl, relPath } from './_helper.js';
+const SOLUTION = 'uiはdomainなしprimitivesのみにし、domainや表示データは props で受け取れ。';
 
 /** web-no-ui-depends-feature: 共有uiの逆流禁止。uiはfeaturesを知らない */
 export default {
@@ -8,6 +7,7 @@ export default {
     type: 'problem',
     docs: {
       description: 'app/components/uiからfeatures参照禁止',
+      url: docsUrl('web-no-ui-depends-feature'),
       solution: SOLUTION,
     },
     messages: {

@@ -1,8 +1,8 @@
-import { relPath } from './_helper.js';
+import { docsUrl, relPath } from './_helper.js';
 import { basename } from 'node:path';
 
 const SOLUTION =
-  'components/ 配下は .tsx のみ（index.ts を除く）。補助関数や型は model/ か lib/ へ移せ。詳細: docs/rules/web-components-tsx-only.md';
+  'components/ 配下は .tsx のみ（index.ts を除く）。補助関数や型は model/ か lib/ へ移せ。';
 
 /** web-components-tsx-only: components配下は.tsxのみ (index.ts/test除く) */
 export default {
@@ -10,6 +10,7 @@ export default {
     type: 'problem',
     docs: {
       description: 'components配下は.tsxのみ。ロジック混入禁止',
+      url: docsUrl('web-components-tsx-only'),
       solution: SOLUTION,
     },
     messages: {

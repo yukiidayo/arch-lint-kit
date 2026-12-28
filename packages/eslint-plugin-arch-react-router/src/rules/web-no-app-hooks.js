@@ -1,6 +1,5 @@
-import { relPath } from './_helper.js';
-const SOLUTION =
-  'feature固有は features/<f>/hooks へ、汎用primitivesは components/ui へ置け。詳細: docs/rules/web-no-app-hooks.md';
+import { docsUrl, relPath } from './_helper.js';
+const SOLUTION = 'feature固有は features/<f>/hooks へ、汎用primitivesは components/ui へ置け。';
 
 /** web-no-app-hooks: app/hooks禁止。feature hooksに寄せよ */
 export default {
@@ -8,6 +7,7 @@ export default {
     type: 'problem',
     docs: {
       description: 'app/hooks禁止',
+      url: docsUrl('web-no-app-hooks'),
       solution: SOLUTION,
     },
     messages: {

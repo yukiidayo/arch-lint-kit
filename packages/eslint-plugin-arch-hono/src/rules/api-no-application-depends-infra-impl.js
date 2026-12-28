@@ -1,7 +1,6 @@
-import { relPath, isIn, reportOnImport } from './_helper.js';
+import { docsUrl, relPath, isIn, reportOnImport } from './_helper.js';
 
-const SOLUTION =
-  'domain/interfaces に契約を切り、DI container から infra 実装を注入せよ。詳細: docs/rules/api-no-application-depends-infra-impl.md';
+const SOLUTION = 'domain/interfaces に契約を切り、DI container から infra 実装を注入せよ。';
 
 /**
  * api-no-application-depends-infra-impl
@@ -12,6 +11,7 @@ export default {
     type: 'problem',
     docs: {
       description: 'applicationはinfrastructure具体実装に依存禁止',
+      url: docsUrl('api-no-application-depends-infra-impl'),
       solution: SOLUTION,
     },
     messages: {

@@ -1,7 +1,6 @@
-import { relPath, isIn, reportOnImport } from './_helper.js';
+import { docsUrl, relPath, isIn, reportOnImport } from './_helper.js';
 
-const SOLUTION =
-  'DB操作は application service + repository 経由にせよ。詳細: docs/rules/api-no-direct-db-in-presentation.md';
+const SOLUTION = 'DB操作は application service + repository 経由にせよ。';
 
 /** api-no-direct-db-in-presentation: presentationからDB直操作禁止 */
 export default {
@@ -9,6 +8,7 @@ export default {
     type: 'problem',
     docs: {
       description: 'presentationからDB直操作禁止',
+      url: docsUrl('api-no-direct-db-in-presentation'),
       solution: SOLUTION,
     },
     messages: {

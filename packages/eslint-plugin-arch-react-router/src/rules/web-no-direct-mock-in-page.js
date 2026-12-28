@@ -1,6 +1,6 @@
-import { relPath } from './_helper.js';
+import { docsUrl, relPath } from './_helper.js';
 const SOLUTION =
-  'mockの生成は routes/ または test/ に集約し、page/hooksは props や引数で受け取れ。詳細: docs/rules/web-no-direct-mock-in-page.md';
+  'mockの生成は routes/ または test/ に集約し、page/hooksは props や引数で受け取れ。';
 
 /** web-no-direct-mock-in-page: mock生成はroute/testに集約。page/hooks直呼び禁止 */
 export default {
@@ -8,6 +8,7 @@ export default {
     type: 'problem',
     docs: {
       description: 'pages/components/hooksからmock直import禁止',
+      url: docsUrl('web-no-direct-mock-in-page'),
       solution: SOLUTION,
     },
     messages: {

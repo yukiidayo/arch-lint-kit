@@ -1,7 +1,7 @@
-import { relPath } from './_helper.js';
+import { docsUrl, relPath } from './_helper.js';
 
 const SOLUTION =
-  'feature直下にファイルを置くな。hookは hooks/、表示は pages/ components/、型は model/、外部境界は api/ mock/ へ分けよ。詳細: docs/rules/web-no-feature-root-code.md';
+  'feature直下にファイルを置くな。hookは hooks/、表示は pages/ components/、型は model/、外部境界は api/ mock/ へ分けよ。';
 
 /** web-no-feature-root-code: feature直下はファイル禁止。層を決めさせない */
 export default {
@@ -9,6 +9,7 @@ export default {
     type: 'problem',
     docs: {
       description: 'feature直下にファイルを置かない',
+      url: docsUrl('web-no-feature-root-code'),
       solution: SOLUTION,
     },
     messages: {

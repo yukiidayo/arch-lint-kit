@@ -1,7 +1,6 @@
-import { relPath, isIn, reportOnImport } from './_helper.js';
+import { docsUrl, relPath, isIn, reportOnImport } from './_helper.js';
 
-const SOLUTION =
-  'domainから他層importを消し、契約は domain/interfaces に定義してDIで注入せよ。詳細: docs/rules/api-no-domain-depends-infra.md';
+const SOLUTION = 'domainから他層importを消し、契約は domain/interfaces に定義してDIで注入せよ。';
 
 /**
  * api-no-domain-depends-infra
@@ -12,6 +11,7 @@ export default {
     type: 'problem',
     docs: {
       description: 'domainはapplication/infrastructure/presentation/hono/drizzleに依存禁止',
+      url: docsUrl('api-no-domain-depends-infra'),
       solution: SOLUTION,
     },
     messages: {

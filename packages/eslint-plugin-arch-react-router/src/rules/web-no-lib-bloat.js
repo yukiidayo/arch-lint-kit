@@ -1,6 +1,6 @@
-import { relPath } from './_helper.js';
+import { docsUrl, relPath } from './_helper.js';
 const SOLUTION =
-  'lib/ は api-client, api-client-error, client-error, cn のみ許可。案件固有は rule の allow で足すか、feature 内へ移せ。詳細: docs/rules/web-no-lib-bloat.md';
+  'lib/ は api-client, api-client-error, client-error, cn のみ許可。案件固有は rule の allow で足すか、feature 内へ移せ。';
 
 /** web-no-lib-bloat: libはtemplateの許可名のみ。テストは同居してよい */
 const DEFAULT_ALLOWED = ['api-client', 'api-client-error', 'client-error', 'cn'];
@@ -10,6 +10,7 @@ export default {
     type: 'problem',
     docs: {
       description: 'libは許可名のみ (allow で差し替え可)',
+      url: docsUrl('web-no-lib-bloat'),
       solution: SOLUTION,
     },
     messages: {

@@ -40,3 +40,10 @@ export function reportOnImport(context, node, pattern, messageId, data) {
     context.report({ node: node.source, messageId, data: { source, ...data } });
   }
 }
+
+const DOCS_BASE_URL =
+  'https://github.com/yukiidayo/arch-lint-kit/blob/main/packages/eslint-plugin-arch-hono/docs/rules';
+
+export function docsUrl(ruleName) {
+  return `${DOCS_BASE_URL}/${ruleName}.md`;
+}

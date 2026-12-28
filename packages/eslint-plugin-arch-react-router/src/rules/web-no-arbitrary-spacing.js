@@ -1,7 +1,7 @@
-import { relPath } from './_helper.js';
+import { docsUrl, relPath } from './_helper.js';
 
 const SOLUTION =
-  '余白・間隔は spacing スケール（4px の倍数 = n/4）で書け。寸法・位置・文字サイズは任意値でよい。詳細: docs/rules/web-no-arbitrary-spacing.md';
+  '余白・間隔は spacing スケール（4px の倍数 = n/4）で書け。寸法・位置・文字サイズは任意値でよい。';
 
 // 余白・間隔だけを対象にする。w/h/max-w/top/left/text はレイアウト実寸なので対象外
 const SPACING_PREFIXES =
@@ -46,6 +46,7 @@ export default {
     fixable: 'code',
     docs: {
       description: '余白・間隔の任意px値をspacingスケールに揃える',
+      url: docsUrl('web-no-arbitrary-spacing'),
       solution: SOLUTION,
     },
     messages: {

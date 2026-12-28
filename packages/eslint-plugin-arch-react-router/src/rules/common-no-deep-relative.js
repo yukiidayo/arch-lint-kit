@@ -1,6 +1,5 @@
-import { relPath } from './_helper.js';
-const SOLUTION =
-  'app配下間のimportは原則 ~/ alias を使え (例: ~/features/todos/model/todo)。詳細: docs/rules/common-no-deep-relative.md';
+import { docsUrl, relPath } from './_helper.js';
+const SOLUTION = 'app配下間のimportは原則 ~/ alias を使え (例: ~/features/todos/model/todo)。';
 
 /** common-no-deep-relative: webの深い相対禁止、~/強制 (apiは相対運用なので対象外) */
 export default {
@@ -8,6 +7,7 @@ export default {
     type: 'problem',
     docs: {
       description: '深い相対import禁止。~/aliasを使え (webのみ)',
+      url: docsUrl('common-no-deep-relative'),
       solution: SOLUTION,
     },
     messages: {

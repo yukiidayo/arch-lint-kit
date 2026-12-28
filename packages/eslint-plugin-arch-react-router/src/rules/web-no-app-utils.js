@@ -1,6 +1,6 @@
-import { relPath } from './_helper.js';
+import { docsUrl, relPath } from './_helper.js';
 const SOLUTION =
-  'app/utils は作らない。技術共通は features/shared、環境値は config/env.ts、lib は web-no-lib-bloat の許可名だけ。詳細: docs/rules/web-no-app-utils.md';
+  'app/utils は作らない。技術共通は features/shared、環境値は config/env.ts、lib は web-no-lib-bloat の許可名だけ。';
 
 /** web-no-app-utils: app/utils禁止。lib/configに二分せよ */
 export default {
@@ -8,6 +8,7 @@ export default {
     type: 'problem',
     docs: {
       description: 'app/utils禁止',
+      url: docsUrl('web-no-app-utils'),
       solution: SOLUTION,
     },
     messages: {

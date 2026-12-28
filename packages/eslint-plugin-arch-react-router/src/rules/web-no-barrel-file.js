@@ -1,7 +1,6 @@
-import { relPath } from './_helper.js';
+import { docsUrl, relPath } from './_helper.js';
 
-const SOLUTION =
-  'index.ts の再輸出は置かない。参照する側がファイルを名指しせよ。詳細: docs/rules/web-no-barrel-file.md';
+const SOLUTION = 'index.ts の再輸出は置かない。参照する側がファイルを名指しせよ。';
 
 /**
  * web-no-barrel-file: barrel(index.ts)禁止。
@@ -12,6 +11,7 @@ export default {
     type: 'problem',
     docs: {
       description: 'index.ts の再輸出ファイル（barrel）禁止',
+      url: docsUrl('web-no-barrel-file'),
       solution: SOLUTION,
     },
     messages: {

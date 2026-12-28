@@ -1,8 +1,7 @@
 import { basename } from 'node:path';
-import { relPath } from './_helper.js';
+import { docsUrl, relPath } from './_helper.js';
 
-const SOLUTION =
-  'hooks/ は use* の名前で、1ファイル1フック。型・定数は model/ へ移せ。詳細: docs/rules/web-hooks-file-naming.md';
+const SOLUTION = 'hooks/ は use* の名前で、1ファイル1フック。型・定数は model/ へ移せ。';
 
 const isHookName = name => typeof name === 'string' && /^use[A-Z0-9]/.test(name);
 
@@ -12,6 +11,7 @@ export default {
     type: 'problem',
     docs: {
       description: 'hooks/ は use* 1ファイル1フック',
+      url: docsUrl('web-hooks-file-naming'),
       solution: SOLUTION,
     },
     messages: {

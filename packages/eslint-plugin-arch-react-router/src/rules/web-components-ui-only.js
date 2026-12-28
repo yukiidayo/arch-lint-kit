@@ -1,7 +1,7 @@
-import { relPath } from './_helper.js';
+import { docsUrl, relPath } from './_helper.js';
 
 const SOLUTION =
-  'app/components 直下は ui/ と index.ts のみ。primitiveは ui/ へ、feature固有は feature の components/ へ移せ。詳細: docs/rules/web-components-ui-only.md';
+  'app/components 直下は ui/ と index.ts のみ。primitiveは ui/ へ、feature固有は feature の components/ へ移せ。';
 
 /** web-components-ui-only: 共有componentはui/に集約。components直下の寄せ集めを禁止 */
 export default {
@@ -9,6 +9,7 @@ export default {
     type: 'problem',
     docs: {
       description: 'app/components は ui/ と index.ts のみ許可',
+      url: docsUrl('web-components-ui-only'),
       solution: SOLUTION,
     },
     messages: {

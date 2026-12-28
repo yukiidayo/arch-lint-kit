@@ -1,7 +1,6 @@
-import { relPath, isIn, reportOnImport } from './_helper.js';
+import { docsUrl, relPath, isIn, reportOnImport } from './_helper.js';
 
-const SOLUTION =
-  'Repositoryの入出力はdomain型にし、DTO⇔domain変換は application service で行え。詳細: docs/rules/api-no-dto-in-repository.md';
+const SOLUTION = 'Repositoryの入出力はdomain型にし、DTO⇔domain変換は application service で行え。';
 
 /** api-no-dto-in-repository: RepositoryはDTOを受け取らない */
 export default {
@@ -9,6 +8,7 @@ export default {
     type: 'problem',
     docs: {
       description: 'RepositoryはDTOを受け取らない',
+      url: docsUrl('api-no-dto-in-repository'),
       solution: SOLUTION,
     },
     messages: {

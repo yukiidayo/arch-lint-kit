@@ -1,7 +1,6 @@
-import { relPath, isIn, reportOnImport } from './_helper.js';
+import { docsUrl, relPath, isIn, reportOnImport } from './_helper.js';
 
-const SOLUTION =
-  'api/contracts からimportし、http実装は route で注入せよ。詳細: docs/rules/web-no-pages-direct-http.md';
+const SOLUTION = 'api/contracts からimportし、http実装は route で注入せよ。';
 
 /** web-no-pages-direct-http: pages/componentsからhttp実装直参照禁止 */
 export default {
@@ -9,6 +8,7 @@ export default {
     type: 'problem',
     docs: {
       description: 'pages/componentsはapi/http直参照禁止',
+      url: docsUrl('web-no-pages-direct-http'),
       solution: SOLUTION,
     },
     messages: {

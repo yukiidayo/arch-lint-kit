@@ -1,5 +1,5 @@
-const SOLUTION =
-  'as any で境界を潰すな。外部形式は unknown で受け、型ガードか mapper で変換せよ。詳細: docs/rules/common-no-as-any.md';
+import { docsUrl } from './_helper.js';
+const SOLUTION = 'as any で境界を潰すな。外部形式は unknown で受け、型ガードか mapper で変換せよ。';
 
 /** common-no-as-any: as any 禁止。as const など必要な断言は許可 */
 export default {
@@ -7,6 +7,7 @@ export default {
     type: 'problem',
     docs: {
       description: 'as any 禁止',
+      url: docsUrl('common-no-as-any'),
       solution: SOLUTION,
     },
     messages: {

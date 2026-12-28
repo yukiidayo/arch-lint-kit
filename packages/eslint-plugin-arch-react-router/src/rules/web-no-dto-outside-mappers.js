@@ -1,7 +1,7 @@
-import { relPath } from './_helper.js';
+import { docsUrl, relPath } from './_helper.js';
 
 const SOLUTION =
-  'DTOに触れてよいのは api/mappers と api/http だけ。pages/components/hooks/model は model/ の型を使え。詳細: docs/rules/web-no-dto-outside-mappers.md';
+  'DTOに触れてよいのは api/mappers と api/http だけ。pages/components/hooks/model は model/ の型を使え。';
 
 /** web-no-dto-outside-mappers: DTOはmappersとhttpだけ */
 export default {
@@ -9,6 +9,7 @@ export default {
     type: 'problem',
     docs: {
       description: 'DTOはapi/mappersとapi/httpだけが参照可',
+      url: docsUrl('web-no-dto-outside-mappers'),
       solution: SOLUTION,
     },
     messages: {
