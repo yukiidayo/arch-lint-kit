@@ -293,11 +293,44 @@ tester.run('web-no-ui-depends-feature', rules['web-no-ui-depends-feature'], {
       code: "import type { ButtonHTMLAttributes } from 'react';",
       filename: '/repo/app/components/ui/Button.tsx',
     },
+    {
+      code: "import type { Theme } from '~/features/design-system/model/theme';",
+      filename: '/repo/app/features/design-system/components/Button.tsx',
+    },
+    {
+      code: "import type { Theme } from '../model/theme';",
+      filename: '/repo/app/features/design-system/components/Button.tsx',
+    },
   ],
   invalid: [
     {
       code: "import type { Todo } from '~/features/todos';",
       filename: '/repo/app/components/ui/Button.tsx',
+      errors: [{ messageId: 'violation' }],
+    },
+    {
+      code: "import type { Todo } from '~/features/todos/model/todo';",
+      filename: '/repo/app/features/design-system/components/Button.tsx',
+      errors: [{ messageId: 'violation' }],
+    },
+    {
+      code: "import type { Todo } from '../../todos/model/todo';",
+      filename: '/repo/app/features/design-system/components/Button.tsx',
+      errors: [{ messageId: 'violation' }],
+    },
+    {
+      code: "export { TodoList } from '~/features/todos/components/TodoList';",
+      filename: '/repo/app/features/design-system/components/Button.tsx',
+      errors: [{ messageId: 'violation' }],
+    },
+    {
+      code: "export * from '~/features/todos/model/todo';",
+      filename: '/repo/app/features/design-system/components/Button.tsx',
+      errors: [{ messageId: 'violation' }],
+    },
+    {
+      code: "import('~/features/todos/model/todo');",
+      filename: '/repo/app/features/design-system/components/Button.tsx',
       errors: [{ messageId: 'violation' }],
     },
   ],
@@ -561,24 +594,36 @@ tester.run('web-components-ui-only', rules['web-components-ui-only'], {
 });
 
 test('all rules are registered in configs.recommended', () => {
-  const configured = Object.keys(plugin.configs.recommended.rules).filter(key =>
-    key.startsWith('arch/'),
+  const recommended = Object.assign(
+    {},
+    ...plugin.configs.recommended.map(config => config.rules ?? {}),
   );
+  const configured = Object.keys(recommended).filter(key => key.startsWith('arch/'));
   const ruleNames = Object.keys(rules);
   if (configured.length !== ruleNames.length) {
     throw new Error(`Expected ${ruleNames.length} rules, got ${configured.length}`);
   }
   for (const name of ruleNames) {
-    if (plugin.configs.recommended.rules[`arch/${name}`] !== 'error') {
+    if (recommended[`arch/${name}`] !== 'error') {
       throw new Error(`Missing recommended rule config for arch/${name}`);
     }
   }
 });
 
 test('recommended はサイズ上限も配る', () => {
-  const rules = plugin.configs.recommended.rules;
+  const rules = Object.assign({}, ...plugin.configs.recommended.map(config => config.rules ?? {}));
   if (!rules['max-lines'] || !rules['max-lines-per-function'] || !rules.complexity) {
     throw new Error('max-lines / max-lines-per-function / complexity が recommended に無い');
+  }
+});
+
+test('web-no-ui-depends-feature は app/components/ui に限定して配る', () => {
+  const scoped = plugin.configs.recommended.find(
+    config => config.rules?.['arch/web-no-ui-depends-feature'],
+  );
+  if (!scoped) throw new Error('web-no-ui-depends-feature の設定が無い');
+  if (!scoped.files?.includes('app/components/ui/**/*.{ts,tsx}')) {
+    throw new Error('web-no-ui-depends-feature の files が app/components/ui 向けでない');
   }
 });
 

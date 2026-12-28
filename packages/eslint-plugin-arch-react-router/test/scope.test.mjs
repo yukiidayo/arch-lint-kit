@@ -1,22 +1,15 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
 import plugin from '../src/index.js';
 
 const { rules } = plugin;
-const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 
 /** ルールがそのファイルを検査対象にしているか (create() が空のvisitorを返さないか) */
 const inScope = (ruleName, filename) =>
   Object.keys(rules[ruleName].create({ filename, report: () => {} })).length > 0;
-
-const firstExisting = candidates => candidates.map(path => join(repoRoot, path)).find(existsSync);
-const webFixture = firstExisting([
-  'templates/web/app/features/todos/hooks/useTodoList.ts',
-  'apps/user/app/features/auth/hooks/useAuth.ts',
-]);
 
 const API_SERVICE = '/repo/src/application/services/TodoService.ts';
 const WEB_PAGE = '/repo/app/features/todos/pages/TodoListPage.tsx';
@@ -68,7 +61,7 @@ const SCOPE = {
     out: [WEB_HOOK, WEB_PAGE, WEB_MODEL],
   },
   'web-no-direct-mock-in-page': { in: [WEB_PAGE, WEB_HOOK], out: [WEB_CONTRACT] },
-  'web-no-ui-depends-feature': { in: [WEB_UI], out: [WEB_COMPONENT] },
+  'web-no-ui-depends-feature': { in: [WEB_UI, WEB_COMPONENT] },
   'web-no-app-hooks': { in: [WEB_APP_HOOKS] },
   'web-no-app-types': { in: [WEB_APP_TYPES], out: [WEB_MODEL] },
   'web-no-app-utils': { in: [WEB_APP_UTILS] },
@@ -110,10 +103,19 @@ describe('スコープ判定', () => {
   });
 
   // 実在するディレクトリでは最寄りの package.json をルートにする
+  // templates/ や apps/ を持たないリポジトリへ複製しても通るよう、一時ディレクトリに自前で用意する
   it('実パスではアプリの package.json を基準に判定する', () => {
-    assert.ok(webFixture, 'フィクスチャが見つからない');
-    assert.equal(inScope('web-no-hooks-direct-http', webFixture), true);
-    assert.equal(inScope('common-no-deep-relative', webFixture), true);
+    const root = mkdtempSync(join(tmpdir(), 'eslint-plugin-arch-react-router-scope-'));
+    try {
+      writeFileSync(join(root, 'package.json'), '{"type":"module"}\n');
+      const webFixture = join(root, 'app', 'features', 'todos', 'hooks', 'useTodoList.ts');
+      mkdirSync(dirname(webFixture), { recursive: true });
+
+      assert.equal(inScope('web-no-hooks-direct-http', webFixture), true);
+      assert.equal(inScope('common-no-deep-relative', webFixture), true);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
   });
 
   it('package.json を持たない仮想パスでも src/ と app/ の手前をルートにする', () => {

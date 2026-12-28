@@ -51,7 +51,9 @@ export const rules = {
 const plugin = { rules, configs: {} };
 
 const recommendedRules = Object.fromEntries(
-  Object.keys(rules).map(name => [`arch/${name}`, 'error']),
+  Object.entries(rules)
+    .filter(([name]) => name !== 'web-no-ui-depends-feature')
+    .map(([name]) => [`arch/${name}`, 'error']),
 );
 
 // 肥大化はAIが最も増やしやすい負債。ルール本体ではなく recommended で標準の上限を配る
@@ -61,10 +63,20 @@ const sizeLimits = {
   complexity: ['error', 10],
 };
 
-plugin.configs.recommended = {
-  plugins: { arch: plugin },
-  rules: { ...recommendedRules, ...sizeLimits },
-};
+// `web-no-ui-depends-feature` は共有UIにだけ効かせたいので、プリセットでは既定の
+// `app/components/ui` に files で限定する。別のUI置き場を使う案件はルート設定で
+// 同じルールをその files に追加する（ルール本体に固有のディレクトリ名を持たせない）。
+plugin.configs.recommended = [
+  {
+    files: ['**/*.{ts,tsx}'],
+    plugins: { arch: plugin },
+    rules: { ...recommendedRules, ...sizeLimits },
+  },
+  {
+    files: ['app/components/ui/**/*.{ts,tsx}'],
+    rules: { 'arch/web-no-ui-depends-feature': 'error' },
+  },
+];
 
 export const configs = plugin.configs;
 export default plugin;

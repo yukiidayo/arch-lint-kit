@@ -20,10 +20,21 @@ React Router feature の層と依存方向を検査する ESLint プラグイン
 
 `configs.recommended` はルールのほかに `max-lines` 200・`max-lines-per-function` 80・`complexity` 10 も配る。案件で緩めるときはこの3つだけ上書きする。
 
+## 共有UIルールの適用範囲
+
+`web-no-ui-depends-feature` は共有UIの置き場所をルール内で固定しない。`configs.recommended` は既定で `app/components/ui/**/*.{ts,tsx}` に限定して配る。別の共有UI置き場を使う場合は、ルートの `eslint.config.js` でその `files` に同じルールを追加する。
+
+```js
+{
+  files: ['app/features/<shared-ui>/**/*.{ts,tsx}'],
+  rules: { 'arch/web-no-ui-depends-feature': 'error' },
+}
+```
+
 ## 検証
 
 ```bash
-npm test       # ルール単体 + スコープ判定 + メタ情報 + templates/web が自分のルールを満たすこと
+npm test       # ルール単体 + スコープ判定 + メタ情報 + templates/web が自分のルールを満たすこと（templates/ や apps/ が無くても動作）
 npm run check  # format:check + lint + typecheck
 ```
 

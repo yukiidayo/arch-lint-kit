@@ -1,22 +1,15 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
 import plugin from '../src/index.js';
 
 const { rules } = plugin;
-const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 
 /** ルールがそのファイルを検査対象にしているか (create() が空のvisitorを返さないか) */
 const inScope = (ruleName, filename) =>
   Object.keys(rules[ruleName].create({ filename, report: () => {} })).length > 0;
-
-const firstExisting = candidates => candidates.map(path => join(repoRoot, path)).find(existsSync);
-const apiFixture = firstExisting([
-  'templates/api/src/application/services/TodoService.ts',
-  'apps/api/src/application/services/auth-service.ts',
-]);
 
 const API_SERVICE = '/repo/src/application/services/TodoService.ts';
 const API_DOMAIN = '/repo/src/domain/entities/Todo.ts';
@@ -67,10 +60,19 @@ describe('スコープ判定', () => {
   });
 
   // 実在するディレクトリでは最寄りの package.json をルートにする
+  // templates/ や apps/ を持たないリポジトリへ複製しても通るよう、一時ディレクトリに自前で用意する
   it('実パスではアプリの package.json を基準に判定する', () => {
-    assert.ok(apiFixture, 'フィクスチャが見つからない');
-    assert.equal(inScope('api-no-application-depends-infra-impl', apiFixture), true);
-    assert.equal(inScope('common-no-deep-relative', apiFixture), false);
+    const root = mkdtempSync(join(tmpdir(), 'eslint-plugin-arch-hono-scope-'));
+    try {
+      writeFileSync(join(root, 'package.json'), '{"type":"module"}\n');
+      const apiFixture = join(root, 'src', 'application', 'services', 'TodoService.ts');
+      mkdirSync(dirname(apiFixture), { recursive: true });
+
+      assert.equal(inScope('api-no-application-depends-infra-impl', apiFixture), true);
+      assert.equal(inScope('common-no-deep-relative', apiFixture), false);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
   });
 
   it('package.json を持たない仮想パスでも src/ の手前をルートにする', () => {

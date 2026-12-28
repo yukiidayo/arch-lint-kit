@@ -9,8 +9,9 @@ export default typescriptEslint.config(
   {
     extends: [js.configs.recommended, ...typescriptEslint.configs.recommended],
     files: ['**/*.{ts,tsx}'],
-    plugins: { 'react-hooks': reactHooks, arch: archReact },
-    rules: { ...reactHooks.configs.recommended.rules, ...archReact.configs.recommended.rules },
+    plugins: { 'react-hooks': reactHooks },
+    rules: { ...reactHooks.configs.recommended.rules },
   },
+  ...archReact.configs.recommended,
   prettierConfig,
 );
