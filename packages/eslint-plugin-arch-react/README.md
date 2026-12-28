@@ -1,14 +1,14 @@
-# eslint-plugin-arch
+# @yukiidayo/eslint-plugin-arch-react
 
-Hono + React Router の層と依存方向を検査する ESLint プラグイン。ルール一覧は `src/index.js`、各ルールの意図と直し方は `docs/rules/*.md`。
+React Router feature の層と依存方向を検査する ESLint プラグイン。ルール一覧は `src/index.js`、各ルールの意図と直し方は `docs/rules/*.md`。共通ルール（`common-*`）も同梱する。
 
 ## スコープ判定
 
 ルールは「**アプリのルートからの相対パス**」で対象を決める。アプリのルートは、そのファイルから上へ辿って最初に見つかる `package.json` を持つディレクトリ。
 
-- `apps/api/src/application/...` は `src/application/...`、`apps/web/app/features/...` は `app/features/...` として判定する
-- リポジトリのルートが `app` のような名前でも、api のファイルが web ルールに一致しない
-- `package.json` を持たない仮想パス (RuleTester の `/repo/app/...` など) は、`/src/` か `/app/` の手前をルートとみなす
+- `apps/web/app/features/...` は `app/features/...` として判定する
+- リポジトリのルートが `app` のような名前でも、別アプリのファイルに誤爆しない
+- `package.json` を持たない仮想パス (RuleTester の `/repo/app/...` など) は、`/app/` の手前をルートとみなす
 
 パス判定は `src/rules/_helper.js` の `relPath(context)` に集約している。ルールを追加するときは `context.filename` を直接読まず `relPath(context)` を使う。
 
@@ -23,8 +23,8 @@ Hono + React Router の層と依存方向を検査する ESLint プラグイン�
 ## 検証
 
 ```bash
-npm test       # ルール単体 + スコープ判定 + templates が自分のルールを満たすこと
+npm test       # ルール単体 + スコープ判定 + templates/web が自分のルールを満たすこと
 npm run check  # format:check + lint + typecheck
 ```
 
-`test/scope.test.mjs` はルールごとの対象範囲を、`test/templates.test.mjs` は `templates/` の実ファイルを実際に lint して違反0件を検証する。ルールの対象範囲を変えたら前者の表も更新する。
+`test/scope.test.mjs` はルールごとの対象範囲を、`test/templates.test.mjs` は `templates/web` の実ファイルを実際に lint して違反0件を検証する。ルールの対象範囲を変えたら前者の表も更新する。

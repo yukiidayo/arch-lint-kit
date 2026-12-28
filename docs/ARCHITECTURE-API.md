@@ -28,4 +28,4 @@ DI → Application / Infrastructure
 
 ## 境界はlintが正本
 
-- ルール本文は転記しない。`packages/eslint-plugin-arch/src/index.js`と`packages/eslint-plugin-arch/docs/rules/*.md`を見よ。
+- ルール本文は転記しない。`packages/eslint-plugin-arch-hono/src/index.js`と`packages/eslint-plugin-arch-hono/docs/rules/*.md`を見よ。

@@ -3,7 +3,7 @@
 Hono + OpenAPIHono 最小テンプレート。
 
 - 設計・配置: `docs/ARCHITECTURE-API.md`
-- 境界ルール: `eslint-plugin-arch`（`npm run check` で検証）
+- 境界ルール: `@yukiidayo/eslint-plugin-arch-hono`（`npm run check` で検証）
 
 ```bash
 npm run dev
