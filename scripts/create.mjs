@@ -51,8 +51,8 @@ const PLUGINS = {
     name: '@yukiidayo/eslint-plugin-arch-hono',
   },
   web: {
-    dir: 'eslint-plugin-arch-react',
-    name: '@yukiidayo/eslint-plugin-arch-react',
+    dir: 'eslint-plugin-arch-react-router',
+    name: '@yukiidayo/eslint-plugin-arch-react-router',
   },
 };
 const plugin = PLUGINS[kind];

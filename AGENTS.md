@@ -23,5 +23,5 @@ npm run build
 ## 境界ルール (正本はlint)
 
 - 境界違反はlintで落とす（skillにルールを転記しない・lintを緩和しない）。
-- ルール一覧は `packages/eslint-plugin-arch-react/src/index.js` / `packages/eslint-plugin-arch-hono/src/index.js`、詳細は各パッケージの `docs/rules/*.md` を参照。ここに転記しない。
+- ルール一覧は `packages/eslint-plugin-arch-react-router/src/index.js` / `packages/eslint-plugin-arch-hono/src/index.js`、詳細は各パッケージの `docs/rules/*.md` を参照。ここに転記しない。
 - lintエラー時はエラー出力の解決策および `docs/rules/*.md` に従ってコードを直す。

@@ -1,4 +1,4 @@
-# @yukiidayo/eslint-plugin-arch-react
+# @yukiidayo/eslint-plugin-arch-react-router
 
 React Router feature の層と依存方向を検査する ESLint プラグイン。ルール一覧は `src/index.js`、各ルールの意図と直し方は `docs/rules/*.md`。共通ルール（`common-*`）も同梱する。
 
