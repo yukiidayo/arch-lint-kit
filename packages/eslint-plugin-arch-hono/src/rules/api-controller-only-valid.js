@@ -1,7 +1,6 @@
-import { relPath, isIn } from './_helper.js';
+import { docsUrl, relPath, isIn } from './_helper.js';
 
-const SOLUTION =
-  'OpenAPI route schema に寄せ、controller は c.req.valid() のみを使え。詳細: docs/rules/api-controller-only-valid.md';
+const SOLUTION = 'OpenAPI route schema に寄せ、controller は c.req.valid() のみを使え。';
 
 const FORBIDDEN_REQ_METHODS = new Set(['query', 'param', 'json', 'text', 'formData', 'parseBody']);
 
@@ -11,6 +10,7 @@ export default {
     type: 'problem',
     docs: {
       description: 'controllerはc.req.valid()のみ受け取る',
+      url: docsUrl('api-controller-only-valid'),
       solution: SOLUTION,
     },
     messages: {

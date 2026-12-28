@@ -1,6 +1,5 @@
-import { relPath } from './_helper.js';
-const SOLUTION =
-  'template の config/ は env のみ許可。案件固有の設定は必要な案件側で追加せよ。詳細: docs/rules/web-no-config-bloat.md';
+import { docsUrl, relPath } from './_helper.js';
+const SOLUTION = 'template の config/ は env のみ許可。案件固有の設定は必要な案件側で追加せよ。';
 
 /** web-no-config-bloat: configはenvのみ許可 */
 export default {
@@ -8,6 +7,7 @@ export default {
     type: 'problem',
     docs: {
       description: 'configはenvのみ許可',
+      url: docsUrl('web-no-config-bloat'),
       solution: SOLUTION,
     },
     messages: {

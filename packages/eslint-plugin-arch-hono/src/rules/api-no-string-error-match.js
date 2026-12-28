@@ -1,7 +1,7 @@
-import { relPath } from './_helper.js';
+import { docsUrl, relPath } from './_helper.js';
 
 const SOLUTION =
-  'code付きErrorクラス (例: TodoNotFoundError) を使い、switch(error.code) / instanceof で分岐せよ。詳細: docs/rules/api-no-string-error-match.md';
+  'code付きErrorクラス (例: TodoNotFoundError) を使い、switch(error.code) / instanceof で分岐せよ。';
 
 function isErrorMessageMember(node) {
   return (
@@ -17,6 +17,7 @@ export default {
     type: 'problem',
     docs: {
       description: 'error.message文字列分岐禁止。code付きError+switchのみ',
+      url: docsUrl('api-no-string-error-match'),
       solution: SOLUTION,
     },
     messages: {

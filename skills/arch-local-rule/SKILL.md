@@ -16,7 +16,7 @@ tools/eslint/
 # 手順
 
 1. 先にキットの既存ルールを確認し、上書きや設定で足りるなら新規ルールを作らない。汎用化できるなら本体（`packages/eslint-plugin-arch-*`）へ、案件固有ならローカルへ置く。
-2. `rules/<rule>.js` は標準の ESLint ルール形式で書く。`meta.messages.violation` に「問題 → 解決策」を入れ、違反時に解決策が必ず読めるようにする。
+2. `rules/<rule>.js` は標準の ESLint ルール形式で書く。`meta.messages.violation` に「問題 → 解決策」を直接入れ、違反時に解決策が必ず読めるようにする。`meta.docs.url` にはドキュメントのURLを設定し、エラー文に相対パスを書かない。
 3. 安全に機械修正できるなら `meta.fixable: 'code'` + `fix`、挙動が変わる・複数案があるなら `meta.hasSuggestions: true` + `suggest`（`messageId` で具体的な修正内容を示す）。
 4. `docs/<rule>.md` に意図・NG/OK例・`## 直し方` を書く。
 5. `test/<rule>.test.mjs` を `RuleTester` で追加し、解決策を含むエラー文と `fix`/`suggest` を検証する。

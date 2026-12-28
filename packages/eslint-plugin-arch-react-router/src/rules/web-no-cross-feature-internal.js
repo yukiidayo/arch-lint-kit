@@ -1,7 +1,7 @@
-import { relPath } from './_helper.js';
+import { docsUrl, relPath } from './_helper.js';
 
 const SOLUTION =
-  '他featureを参照してよいのは pages/ components/ model/ のみ。技術共通は features/shared へ上げよ。詳細: docs/rules/web-no-cross-feature-internal.md';
+  '他featureを参照してよいのは pages/ components/ model/ のみ。技術共通は features/shared へ上げよ。';
 
 const PUBLIC_LAYERS = new Set(['pages', 'components', 'model']);
 
@@ -11,6 +11,7 @@ export default {
     type: 'problem',
     docs: {
       description: '他featureはpages/components/modelのみ参照可',
+      url: docsUrl('web-no-cross-feature-internal'),
       solution: SOLUTION,
     },
     messages: {

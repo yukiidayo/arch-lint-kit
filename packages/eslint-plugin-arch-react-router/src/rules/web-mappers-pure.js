@@ -1,7 +1,7 @@
-import { relPath } from './_helper.js';
+import { docsUrl, relPath } from './_helper.js';
 
 const SOLUTION =
-  'mappers は DTO⇔model の純粋変換だけ。通信・React・storage は api/http か hooks へ移せ。詳細: docs/rules/web-mappers-pure.md';
+  'mappers は DTO⇔model の純粋変換だけ。通信・React・storage は api/http か hooks へ移せ。';
 
 const IMPURE_IMPORT =
   /^react$|^react-dom$|^react-router$|^react\/|api\/http|~\/lib\/api-client|mock\//;
@@ -13,6 +13,7 @@ export default {
     type: 'problem',
     docs: {
       description: 'mappersは純粋関数のみ',
+      url: docsUrl('web-mappers-pure'),
       solution: SOLUTION,
     },
     messages: {

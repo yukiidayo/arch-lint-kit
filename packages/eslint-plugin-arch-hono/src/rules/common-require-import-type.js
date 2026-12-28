@@ -1,5 +1,5 @@
-const SOLUTION =
-  '型のみのimportは import type { ... } from ... に分けよ。詳細: docs/rules/common-require-import-type.md';
+import { docsUrl } from './_helper.js';
+const SOLUTION = '型のみのimportは import type { ... } from ... に分けよ。';
 
 /** common-require-import-type: 型のみimportはimport typeに */
 export default {
@@ -7,6 +7,7 @@ export default {
     type: 'problem',
     docs: {
       description: '型のみimportはimport typeに',
+      url: docsUrl('common-require-import-type'),
       solution: SOLUTION,
     },
     messages: {

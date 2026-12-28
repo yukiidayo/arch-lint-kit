@@ -1,7 +1,6 @@
-import { relPath, isIn, reportOnImport } from './_helper.js';
+import { docsUrl, relPath, isIn, reportOnImport } from './_helper.js';
 
-const SOLUTION =
-  'hooksは api/contracts に依存し、具体実装(http/mock)は引数で受け取れ。詳細: docs/rules/web-no-hooks-direct-http.md';
+const SOLUTION = 'hooksは api/contracts に依存し、具体実装(http/mock)は引数で受け取れ。';
 
 /** web-no-hooks-direct-http */
 export default {
@@ -9,6 +8,7 @@ export default {
     type: 'problem',
     docs: {
       description: 'hooksはapi/http直参照禁止',
+      url: docsUrl('web-no-hooks-direct-http'),
       solution: SOLUTION,
     },
     messages: {

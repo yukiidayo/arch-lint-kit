@@ -1,6 +1,6 @@
 # @yukiidayo/eslint-plugin-arch-hono
 
-Hono API の層と依存方向を検査する ESLint プラグイン。ルール一覧は `src/index.js`、各ルールの意図と直し方は `docs/rules/*.md`。共通ルール（`common-*`）も同梱する。
+Hono API の層と依存方向を検査する ESLint プラグイン。ルール一覧は `src/index.js`、各ルールの意図と直し方は `docs/rules/*.md`。共通ルール（`common-*`）も同梱する。エラー文には解決策を直接含み、詳細は `meta.docs.url` のドキュメントを参照する。
 
 ## スコープ判定
 
@@ -19,7 +19,7 @@ Hono API の層と依存方向を検査する ESLint プラグイン。ルール
 ## 検証
 
 ```bash
-npm test       # ルール単体 + スコープ判定 + templates/api が自分のルールを満たすこと
+npm test       # ルール単体 + スコープ判定 + メタ情報 + templates/api が自分のルールを満たすこと
 npm run check  # format:check + lint + typecheck
 ```
 

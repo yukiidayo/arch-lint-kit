@@ -1,6 +1,6 @@
-import { relPath } from './_helper.js';
+import { docsUrl, relPath } from './_helper.js';
 const SOLUTION =
-  'fetch直書きは feature の api/http へ移し、route は clientLoader と Page 呼び出しに留めよ。詳細: docs/rules/web-no-routes-logic.md';
+  'fetch直書きは feature の api/http へ移し、route は clientLoader と Page 呼び出しに留めよ。';
 
 /** web-no-routes-logic: routesはloader/action/meta/EB+Page呼び出しのみ */
 export default {
@@ -8,6 +8,7 @@ export default {
     type: 'problem',
     docs: {
       description: 'routesでfetch直書き・業務ロジック禁止',
+      url: docsUrl('web-no-routes-logic'),
       solution: SOLUTION,
     },
     messages: {
