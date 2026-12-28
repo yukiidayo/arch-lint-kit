@@ -9,7 +9,7 @@
   "workspaces": [
     "templates/api",
     "templates/web",
-    "packages/eslint-plugin-arch-react",
+    "packages/eslint-plugin-arch-react-router",
     "packages/eslint-plugin-arch-hono"
   ],
   "scripts": {
