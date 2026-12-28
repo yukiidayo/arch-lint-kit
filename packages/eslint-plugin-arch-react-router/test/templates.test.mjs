@@ -35,8 +35,8 @@ const eslint = new ESLint({
         parser: tsParser,
         parserOptions: { ecmaVersion: 2022, sourceType: 'module', ecmaFeatures: { jsx: true } },
       },
-      ...plugin.configs.recommended,
     },
+    ...plugin.configs.recommended,
   ],
 });
 

@@ -19,7 +19,7 @@ Hono API の層と依存方向を検査する ESLint プラグイン。ルール
 ## 検証
 
 ```bash
-npm test       # ルール単体 + スコープ判定 + メタ情報 + templates/api が自分のルールを満たすこと
+npm test       # ルール単体 + スコープ判定 + メタ情報 + templates/api が自分のルールを満たすこと（templates/ や apps/ が無くても動作）
 npm run check  # format:check + lint + typecheck
 ```
 

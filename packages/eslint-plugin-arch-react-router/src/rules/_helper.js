@@ -1,6 +1,6 @@
 // helper: 対象ファイルの判定と import source の検査
 import { existsSync } from 'node:fs';
-import { dirname, join, relative, sep } from 'node:path';
+import { dirname, join, posix, relative, sep } from 'node:path';
 
 // 判定は「アプリのルートからの相対パス」で行う。
 // 絶対パスの部分一致だと、親ディレクトリ名が app のときに別アプリへ誤爆するため。
@@ -31,6 +31,19 @@ export function relPath(context) {
 export function isIn(path, part) {
   const needle = part.replace(/^\/+/, '');
   return path === needle || path.startsWith(needle) || path.includes('/' + needle);
+}
+
+export function isInDir(path, dir) {
+  const needle = dir.replace(/\/+$/, '');
+  return path === needle || path.startsWith(`${needle}/`);
+}
+
+/** `~/*` alias または相対 import をアプリルート基準のパスへ解決する。外部パッケージは null */
+export function resolveFromRoot(relFile, source) {
+  if (source.startsWith('~/')) return posix.normalize(`app/${source.slice(2)}`);
+  if (!source.startsWith('.')) return null;
+  const base = posix.dirname(`/${relFile}`);
+  return posix.normalize(posix.join(base, source)).replace(/^\/+/, '');
 }
 
 export function reportOnImport(context, node, pattern, messageId, data) {

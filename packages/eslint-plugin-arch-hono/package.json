@@ -4,6 +4,13 @@
   "description": "Hono API layer architecture rules",
   "type": "module",
   "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "src",
+    "docs"
+  ],
   "scripts": {
     "lint": "eslint . --max-warnings=0",
     "format:check": "prettier --check .",

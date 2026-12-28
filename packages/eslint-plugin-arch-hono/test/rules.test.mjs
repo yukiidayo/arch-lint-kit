@@ -154,11 +154,23 @@ tester.run('api-no-direct-db-in-presentation', rules['api-no-direct-db-in-presen
 });
 
 tester.run('common-no-as-any', rules['common-no-as-any'], {
-  valid: [{ code: "const x = ['a'] as const;" }, { code: 'const y = value as string;' }],
+  valid: [
+    { code: "const x = ['a'] as const;" },
+    { code: 'const y = value as string;' },
+    { code: 'const unknownValue = value as unknown;' },
+  ],
   invalid: [
     {
       code: 'const z = value as any;',
       errors: [{ messageId: 'violation' }],
+    },
+    {
+      code: 'const z = value as unknown as string;',
+      errors: [{ messageId: 'doubleAssertion' }],
+    },
+    {
+      code: 'const z = value as unknown as string as number;',
+      errors: [{ messageId: 'doubleAssertion' }],
     },
   ],
 });
