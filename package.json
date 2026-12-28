@@ -1,6 +1,7 @@
 {
   "name": "arch-lint-kit",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "packageManager": "npm@10.9.2",
   "engines": {
