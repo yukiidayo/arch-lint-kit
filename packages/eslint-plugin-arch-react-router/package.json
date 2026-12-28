@@ -1,5 +1,5 @@
 {
-  "name": "@yukiidayo/eslint-plugin-arch-react",
+  "name": "@yukiidayo/eslint-plugin-arch-react-router",
   "version": "0.1.0",
   "description": "React Router feature architecture rules",
   "type": "module",

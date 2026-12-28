@@ -25,7 +25,7 @@
     "eslint": "^9.39.4",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-react-hooks": "^7.1.1",
-    "@yukiidayo/eslint-plugin-arch-react": "file:../../packages/eslint-plugin-arch-react",
+    "@yukiidayo/eslint-plugin-arch-react-router": "file:../../packages/eslint-plugin-arch-react-router",
     "globals": "^17.13.0",
     "jsdom": "^29.1.1",
     "typescript-eslint": "^8.72.0",

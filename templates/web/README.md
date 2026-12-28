@@ -3,7 +3,7 @@
 React Router v7 (SPA) 最小テンプレート。
 
 - 設計・配置: `docs/ARCHITECTURE-WEB.md`
-- 境界ルール: `@yukiidayo/eslint-plugin-arch-react`（`npm run check` で検証）
+- 境界ルール: `@yukiidayo/eslint-plugin-arch-react-router`（`npm run check` で検証）
 
 ```bash
 npm run dev

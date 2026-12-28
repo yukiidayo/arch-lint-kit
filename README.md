@@ -18,7 +18,7 @@ node scripts/create.mjs --kind web --name my-web
 templates/api/                         # Hono + zod-openapi 最小テンプレート
 templates/web/                         # RR7 最小 Feature テンプレート
 packages/eslint-plugin-arch-hono/      # Hono API 層の境界検証 ESLint プラグイン (1ルール1ファイル)
-packages/eslint-plugin-arch-react/     # React Router Feature の境界検証 ESLint プラグイン (1ルール1ファイル)
+packages/eslint-plugin-arch-react-router/     # React Router Feature の境界検証 ESLint プラグイン (1ルール1ファイル)
 skills/                                # AI 向け入口 skill + principles
 scripts/create.mjs                     # テンプレート複製スクリプト
 ```

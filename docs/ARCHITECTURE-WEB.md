@@ -27,7 +27,7 @@ http/mock → contracts、dto/mappers → model
 
 ## 境界はlintが正本
 
-- ルール本文は転記しない。`packages/eslint-plugin-arch-react/src/index.js`と`packages/eslint-plugin-arch-react/docs/rules/*.md`を見よ。
+- ルール本文は転記しない。`packages/eslint-plugin-arch-react-router/src/index.js`と`packages/eslint-plugin-arch-react-router/docs/rules/*.md`を見よ。
 - 判断が要る目安のみ残す:
   - `PageLayout`は`routes/`のみ
   - 初期表示は`clientLoader`、更新のみhooks
