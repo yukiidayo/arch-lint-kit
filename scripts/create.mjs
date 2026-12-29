@@ -44,34 +44,12 @@ const copyFilter = sourcePath => !SKIP_DIRS.has(basename(sourcePath));
 mkdirSync(dest, { recursive: true });
 cpSync(src, dest, { recursive: true, filter: copyFilter });
 
-// 1. フレームワーク別の ESLint プラグインをローカル同梱して相対パス依存を解決
-const PLUGINS = {
-  api: {
-    dir: 'eslint-plugin-arch-hono',
-    name: '@yukiidayo/eslint-plugin-arch-hono',
-  },
-  web: {
-    dir: 'eslint-plugin-arch-react-router',
-    name: '@yukiidayo/eslint-plugin-arch-react-router',
-  },
-};
-const plugin = PLUGINS[kind];
-const pluginDest = join(dest, 'packages', plugin.dir);
-mkdirSync(dirname(pluginDest), { recursive: true });
-cpSync(join(root, 'packages', plugin.dir), pluginDest, {
-  recursive: true,
-  filter: copyFilter,
-});
-
 const pkgPath = join(dest, 'package.json');
 const pkg = JSON.parse(readFileSync(pkgPath, 'utf8'));
 pkg.name = basename(dest);
-if (pkg.devDependencies?.[plugin.name]) {
-  pkg.devDependencies[plugin.name] = `file:./packages/${plugin.dir}`;
-}
 await writeJson(pkgPath, pkg);
 
-// 2. tsconfig.base.json をインライン展開
+// 1. tsconfig.base.json をインライン展開
 const tsconfigPath = join(dest, 'tsconfig.json');
 const baseTsconfig = JSON.parse(readFileSync(join(root, 'tsconfig.base.json'), 'utf8'));
 const templateTsconfig = JSON.parse(readFileSync(tsconfigPath, 'utf8'));
@@ -82,7 +60,7 @@ templateTsconfig.compilerOptions = {
 };
 await writeJson(tsconfigPath, templateTsconfig);
 
-// 3. .prettierrc と設計ドキュメントを同梱
+// 2. .prettierrc と設計ドキュメントを同梱
 cpSync(join(root, '.prettierrc'), join(dest, '.prettierrc'));
 const archDocName = `ARCHITECTURE-${kind.toUpperCase()}.md`;
 mkdirSync(join(dest, 'docs'), { recursive: true });
