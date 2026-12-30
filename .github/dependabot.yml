@@ -3,9 +3,36 @@ updates:
   - package-ecosystem: 'npm'
     directory: '/'
     schedule:
-      interval: 'weekly'
+      # 2週間ごと（月2回）にまとめて更新確認する
+      interval: 'cron'
+      cronjob: '0 9 1,15 * *'
+      timezone: 'Asia/Tokyo'
     open-pull-requests-limit: 5
     groups:
+      # minor/patch は1本にまとめる
       minor-patch:
         patterns: ['*']
         update-types: ['minor', 'patch']
+      # メジャー更新は peer 依存で連動するものを同じPRにまとめる
+      eslint:
+        patterns:
+          - 'eslint'
+          - '@eslint/*'
+          - 'eslint-*'
+        update-types: ['major']
+      hono:
+        patterns:
+          - 'hono'
+          - '@hono/*'
+          - 'zod'
+        update-types: ['major']
+      typescript:
+        patterns:
+          - 'typescript'
+          - 'typescript-eslint'
+          - '@typescript-eslint/*'
+        update-types: ['major']
+    ignore:
+      # typescript-eslint が TypeScript 7 に未対応のため、メジャー更新は手動移行まで止める
+      - dependency-name: 'typescript'
+        update-types: ['version-update:semver-major']
